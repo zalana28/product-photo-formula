@@ -17,6 +17,12 @@ if (words >= 120) throw new Error(`entry is ${words} words, must be under 120`);
 if (!entry.includes("FORMULA:") || !entry.includes("EXAMPLE:"))
   throw new Error("entry needs both the formula and a filled example");
 
+// Parent review pass: every photographic decision needs its own slot,
+// so fail if any of the six slot labels disappears in a future edit.
+for (const slot of ["[PRODUCT", "[ANGLE]", "[BACKGROUND", "[LIGHTING", "[LENS", "[STYLE"]) {
+  if (!entry.includes(slot)) throw new Error(`missing template slot: ${slot}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
